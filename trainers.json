@@ -1,0 +1,44 @@
+[
+  {
+    "id": "T001",
+    "nombres": "Ana María",
+    "apellidos": "Rodríguez",
+    "especialidad": "NodeJS y Express",
+    "horario": [
+      "Lunes 06:00-10:00",
+      "Miércoles 06:00-10:00",
+      "Viernes 06:00-10:00"
+    ],
+    "rutasAsignadas": [
+      "R001"
+    ]
+  },
+  {
+    "id": "T002",
+    "nombres": "Carlos",
+    "apellidos": "Mendoza",
+    "especialidad": "Java y Spring Boot",
+    "horario": [
+      "Lunes 10:00-14:00",
+      "Martes 10:00-14:00",
+      "Jueves 10:00-14:00"
+    ],
+    "rutasAsignadas": [
+      "R002"
+    ]
+  },
+  {
+    "id": "T003",
+    "nombres": "Diana",
+    "apellidos": "Salazar",
+    "especialidad": ".NET y C#",
+    "horario": [
+      "Martes 14:00-18:00",
+      "Jueves 14:00-18:00",
+      "Sábado 08:00-12:00"
+    ],
+    "rutasAsignadas": [
+      "R003"
+    ]
+  }
+]

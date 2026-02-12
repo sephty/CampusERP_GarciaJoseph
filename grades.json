@@ -1,0 +1,74 @@
+[
+  {
+    "id": "G001",
+    "camperId": "1003",
+    "enrollmentId": "E001",
+    "moduloNombre": "Fundamentos de programación",
+    "notaTeorica": 78,
+    "notaPractica": 82,
+    "quizes": 75,
+    "notaFinal": 79.5,
+    "aprobado": true,
+    "fecha": "2026-02-10T08:00:00.000Z"
+  },
+  {
+    "id": "G002",
+    "camperId": "1003",
+    "enrollmentId": "E001",
+    "moduloNombre": "Programación Web",
+    "notaTeorica": 68,
+    "notaPractica": 74,
+    "quizes": 80,
+    "notaFinal": 72.8,
+    "aprobado": true,
+    "fecha": "2026-03-15T08:00:00.000Z"
+  },
+  {
+    "id": "G003",
+    "camperId": "1004",
+    "enrollmentId": "E002",
+    "moduloNombre": "Fundamentos de programación",
+    "notaTeorica": 55,
+    "notaPractica": 58,
+    "quizes": 60,
+    "notaFinal": 57.3,
+    "aprobado": false,
+    "fecha": "2026-02-12T08:00:00.000Z"
+  },
+  {
+    "id": "G004",
+    "camperId": "1004",
+    "enrollmentId": "E002",
+    "moduloNombre": "Programación formal",
+    "notaTeorica": 61,
+    "notaPractica": 59,
+    "quizes": 64,
+    "notaFinal": 60.1,
+    "aprobado": true,
+    "fecha": "2026-04-05T08:00:00.000Z"
+  },
+  {
+    "id": "G005",
+    "camperId": "1005",
+    "enrollmentId": "E003",
+    "moduloNombre": "Backend",
+    "notaTeorica": 88,
+    "notaPractica": 91,
+    "quizes": 85,
+    "notaFinal": 89.5,
+    "aprobado": true,
+    "fecha": "2025-06-18T08:00:00.000Z"
+  },
+  {
+    "id": "G006",
+    "camperId": "1005",
+    "enrollmentId": "E003",
+    "moduloNombre": "Bases de datos",
+    "notaTeorica": 72,
+    "notaPractica": 69,
+    "quizes": 70,
+    "notaFinal": 70,
+    "aprobado": true,
+    "fecha": "2025-05-20T08:00:00.000Z"
+  }
+]

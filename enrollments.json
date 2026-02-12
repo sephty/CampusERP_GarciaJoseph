@@ -1,0 +1,38 @@
+[
+  {
+    "id": "E001",
+    "camperId": "1003",
+    "camperNombre": "Mateo Rojas Díaz",
+    "routeId": "R001",
+    "routeNombre": "NodeJS",
+    "trainerId": "T001",
+    "trainerNombre": "Ana María Rodríguez",
+    "fechaInicio": "2026-01-15",
+    "fechaFin": "2026-07-15",
+    "salon": "Apollo"
+  },
+  {
+    "id": "E002",
+    "camperId": "1004",
+    "camperNombre": "Camila Torres Gómez",
+    "routeId": "R002",
+    "routeNombre": "Java",
+    "trainerId": "T002",
+    "trainerNombre": "Carlos Mendoza",
+    "fechaInicio": "2026-01-20",
+    "fechaFin": "2026-07-20",
+    "salon": "Artemis"
+  },
+  {
+    "id": "E003",
+    "camperId": "1005",
+    "camperNombre": "Sebastián Martínez Ruiz",
+    "routeId": "R003",
+    "routeNombre": "NetCore",
+    "trainerId": "T003",
+    "trainerNombre": "Diana Salazar",
+    "fechaInicio": "2025-01-10",
+    "fechaFin": "2025-07-10",
+    "salon": "Sputnik"
+  }
+]

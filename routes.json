@@ -1,0 +1,152 @@
+[
+  {
+    "id": "R001",
+    "nombre": "NodeJS",
+    "modulos": [
+      {
+        "nombre": "Fundamentos de programación",
+        "temas": [
+          "Introducción a la algoritmia",
+          "PSeInt",
+          "Python"
+        ]
+      },
+      {
+        "nombre": "Programación Web",
+        "temas": [
+          "HTML",
+          "CSS",
+          "Bootstrap"
+        ]
+      },
+      {
+        "nombre": "Programación formal",
+        "temas": [
+          "Java",
+          "JavaScript",
+          "C#"
+        ]
+      },
+      {
+        "nombre": "Bases de datos",
+        "temas": [
+          "MySQL",
+          "MongoDB",
+          "PostgreSQL"
+        ],
+        "sgdbPrincipal": "MongoDB",
+        "sgdbAlternativo": "PostgreSQL"
+      },
+      {
+        "nombre": "Backend",
+        "temas": [
+          "NetCore",
+          "Spring Boot",
+          "NodeJS",
+          "Express"
+        ]
+      }
+    ],
+    "capacidadMaxima": 33
+  },
+  {
+    "id": "R002",
+    "nombre": "Java",
+    "modulos": [
+      {
+        "nombre": "Fundamentos de programación",
+        "temas": [
+          "Introducción a la algoritmia",
+          "PSeInt",
+          "Python"
+        ]
+      },
+      {
+        "nombre": "Programación Web",
+        "temas": [
+          "HTML",
+          "CSS",
+          "Bootstrap"
+        ]
+      },
+      {
+        "nombre": "Programación formal",
+        "temas": [
+          "Java",
+          "JavaScript",
+          "C#"
+        ]
+      },
+      {
+        "nombre": "Bases de datos",
+        "temas": [
+          "MySQL",
+          "MongoDB",
+          "PostgreSQL"
+        ],
+        "sgdbPrincipal": "MySQL",
+        "sgdbAlternativo": "PostgreSQL"
+      },
+      {
+        "nombre": "Backend",
+        "temas": [
+          "NetCore",
+          "Spring Boot",
+          "NodeJS",
+          "Express"
+        ]
+      }
+    ],
+    "capacidadMaxima": 33
+  },
+  {
+    "id": "R003",
+    "nombre": "NetCore",
+    "modulos": [
+      {
+        "nombre": "Fundamentos de programación",
+        "temas": [
+          "Introducción a la algoritmia",
+          "PSeInt",
+          "Python"
+        ]
+      },
+      {
+        "nombre": "Programación Web",
+        "temas": [
+          "HTML",
+          "CSS",
+          "Bootstrap"
+        ]
+      },
+      {
+        "nombre": "Programación formal",
+        "temas": [
+          "Java",
+          "JavaScript",
+          "C#"
+        ]
+      },
+      {
+        "nombre": "Bases de datos",
+        "temas": [
+          "MySQL",
+          "MongoDB",
+          "PostgreSQL"
+        ],
+        "sgdbPrincipal": "PostgreSQL",
+        "sgdbAlternativo": "MySQL"
+      },
+      {
+        "nombre": "Backend",
+        "temas": [
+          "NetCore",
+          "Spring Boot",
+          "NodeJS",
+          "Express"
+        ]
+      }
+    ],
+    "capacidadMaxima": 33
+  }
+]

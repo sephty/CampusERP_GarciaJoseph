@@ -1,0 +1,124 @@
+[
+  {
+    "id": "1001",
+    "nombres": "Juan Carlos",
+    "apellidos": "García López",
+    "direccion": "Calle 45 #12-34",
+    "acudiente": "María López",
+    "telefonos": {
+      "celular": "3001234567",
+      "fijo": "6012345678"
+    },
+    "estado": "Inscrito",
+    "riesgo": "Bajo",
+    "notaInicial": null
+  },
+  {
+    "id": "1002",
+    "nombres": "Laura",
+    "apellidos": "Pérez Medina",
+    "direccion": "Carrera 21 #18-09",
+    "acudiente": "Carlos Pérez",
+    "telefonos": {
+      "celular": "3015551020",
+      "fijo": "6024411200"
+    },
+    "estado": "Aprobado",
+    "riesgo": "Bajo",
+    "notaInicial": {
+      "teorica": 72,
+      "practica": 80,
+      "promedio": 76
+    }
+  },
+  {
+    "id": "1003",
+    "nombres": "Mateo",
+    "apellidos": "Rojas Díaz",
+    "direccion": "Calle 8 #14-27",
+    "acudiente": "Lina Díaz",
+    "telefonos": {
+      "celular": "3201119087",
+      "fijo": "6043004500"
+    },
+    "estado": "Cursando",
+    "riesgo": "Bajo",
+    "notaInicial": {
+      "teorica": 85,
+      "practica": 78,
+      "promedio": 81.5
+    }
+  },
+  {
+    "id": "1004",
+    "nombres": "Camila",
+    "apellidos": "Torres Gómez",
+    "direccion": "Carrera 52 #66-30",
+    "acudiente": "José Torres",
+    "telefonos": {
+      "celular": "3117090022",
+      "fijo": "6056501110"
+    },
+    "estado": "Cursando",
+    "riesgo": "Alto",
+    "notaInicial": {
+      "teorica": 63,
+      "practica": 70,
+      "promedio": 66.5
+    }
+  },
+  {
+    "id": "1005",
+    "nombres": "Sebastián",
+    "apellidos": "Martínez Ruiz",
+    "direccion": "Calle 11 #33-21",
+    "acudiente": "Paola Ruiz",
+    "telefonos": {
+      "celular": "3024509901",
+      "fijo": "6064459911"
+    },
+    "estado": "Graduado",
+    "riesgo": "Bajo",
+    "notaInicial": {
+      "teorica": 88,
+      "practica": 92,
+      "promedio": 90
+    }
+  },
+  {
+    "id": "1006",
+    "nombres": "Valentina",
+    "apellidos": "Ramírez Castro",
+    "direccion": "Carrera 9 #40-77",
+    "acudiente": "Andrea Castro",
+    "telefonos": {
+      "celular": "3158801100",
+      "fijo": "6071233400"
+    },
+    "estado": "Retirado",
+    "riesgo": "Bajo",
+    "notaInicial": {
+      "teorica": 61,
+      "practica": 64,
+      "promedio": 62.5
+    }
+  },
+  {
+    "id": "1007",
+    "nombres": "Andrés",
+    "apellidos": "Moreno Vega",
+    "direccion": "Calle 70 #22-15",
+    "acudiente": "Martha Vega",
+    "telefonos": {
+      "celular": "3180007721",
+      "fijo": "6018902233"
+    },
+    "estado": "Expulsado",
+    "riesgo": "Alto",
+    "notaInicial": {
+      "teorica": 59,
+      "practica": 62,
+      "promedio": 60.5
+    }
+  }
+]
