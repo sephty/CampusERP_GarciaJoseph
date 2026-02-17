@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusLands ERP</title>
+    <link rel="stylesheet" href="web/css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="navbar hidden">
+        <div class="navbar-brand">
+            <h1>🎓 CampusLands ERP</h1>
+        </div>
+        <div class="navbar-menu">
+            <button class="nav-btn" data-section="coordinator">Coordinador</button>
+            <button class="nav-btn" data-section="trainer">Trainer</button>
+            <button class="nav-btn" data-section="campus">Campus</button>
+            <button class="nav-btn logout-btn" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="main-content" class="main-content">
+        <!-- Login Section (Default) -->
+        <section id="login-section" class="section login-section">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1>🎓 CampusLands ERP</h1>
+                    <p>Sistema de Gestión Académica</p>
+                </div>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="role">Seleccionar Rol:</label>
+                        <select id="role" name="role" required>
+                            <option value="">-- Seleccione un rol --</option>
+                            <option value="coordinador">Coordinador Académico</option>
+                            <option value="trainer">Trainer</option>
+                            <option value="camper">Camper</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña:</label>
+                        <input type="password" id="password" name="password" placeholder="Ingrese su contraseña" required>
+                    </div>
+                    <div id="login-error" class="error-message hidden"></div>
+                    <button type="submit" class="btn btn-primary btn-full">Iniciar Sesión</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Coordinator Section -->
+        <section id="coordinator-section" class="section hidden">
+            <div class="section-header">
+                <h2>Panel de Coordinador Académico</h2>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="campers">Campers</button>
+                <button class="tab-btn" data-tab="routes">Rutas</button>
+                <button class="tab-btn" data-tab="enrollments">Matrículas</button>
+                <button class="tab-btn" data-tab="grades">Notas Iniciales</button>
+                <button class="tab-btn" data-tab="reports">Reportes</button>
+            </div>
+            <div id="coordinator-content" class="tab-content"></div>
+        </section>
+
+        <!-- Trainer Section -->
+        <section id="trainer-section" class="section hidden">
+            <div class="section-header">
+                <h2>Panel de Trainer</h2>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="trainers">Trainers</button>
+                <button class="tab-btn" data-tab="my-routes">Mis Rutas</button>
+                <button class="tab-btn" data-tab="module-grades">Notas de Módulo</button>
+            </div>
+            <div id="trainer-content" class="tab-content"></div>
+        </section>
+
+        <!-- Campus Section -->
+        <section id="campus-section" class="section hidden">
+            <div class="section-header">
+                <h2>Panel de Campus</h2>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="tab-btn" data-tab="all-campers">Todos los Campers</button>
+                <button class="tab-btn" data-tab="all-trainers">Todos los Trainers</button>
+                <button class="tab-btn" data-tab="all-routes">Todas las Rutas</button>
+            </div>
+            <div id="campus-content" class="tab-content"></div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Título</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+            <div id="modal-footer" class="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="main.js"></script>
+</body>
+</html>
