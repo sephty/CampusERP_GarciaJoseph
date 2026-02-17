@@ -1,7 +1,4 @@
-/**
- * GradeService - Service class for Grade CRUD operations
- * Handles all data operations for student grades
- */
+// GradeService - Servicio para CRUD y lógica de notas
 class GradeService {
     constructor(store) {
         this.store = store;
@@ -9,30 +6,19 @@ class GradeService {
         this.passingGrade = 60;
     }
 
-    /**
-     * Get all grades
-     * @returns {Array} Array of grades
-     */
+    // Obtener todas las notas
     getAll() {
         return this.store.getAll(this.collection);
     }
 
-    /**
-     * Get grade by ID
-     * @param {string} id - Grade ID
-     * @returns {Object|null} Grade or null
-     */
+    // Obtener nota por ID
     getById(id) {
         return this.store.getById(this.collection, id);
     }
 
-    /**
-     * Create a new grade
-     * @param {Object} data - Grade data
-     * @returns {Object} Result with success status
-     */
+    // Crear una nueva nota
     create(data) {
-        // Validate required fields
+        // Validar campos requeridos
         const validation = this.validate(data);
         if (!validation.valid) {
             return { success: false, errors: validation.errors };
@@ -40,13 +26,13 @@ class GradeService {
 
         const { camperId, enrollmentId, moduloNombre, notaTeorica, notaPractica, quizes } = data;
 
-        // Get camper
+        // Obtener camper
         const camper = this.store.getById('campers', camperId);
         if (!camper) {
             return { success: false, errors: ['Camper no encontrado'] };
         }
 
-        // Check if camper is enrolled
+        // Verificar si el camper está matriculado
         const enrollment = enrollmentId 
             ? this.store.getById('enrollments', enrollmentId)
             : this.store.findOne('enrollments', e => e.camperId === camperId);
@@ -55,11 +41,11 @@ class GradeService {
             return { success: false, errors: ['El camper no está matriculado'] };
         }
 
-        // Calculate final grade
+        // Calcular nota final
         const notaFinal = (notaTeorica * 0.30) + (notaPractica * 0.60) + (quizes * 0.10);
         const aprobado = notaFinal >= this.passingGrade;
 
-        // Create grade
+        // Crear nota
         const grade = {
             id: Date.now().toString(),
             camperId: camper.id,
@@ -76,13 +62,13 @@ class GradeService {
 
         this.store.create(this.collection, grade);
 
-        // Update camper risk level
+        // Actualizar nivel de riesgo del camper
         if (!aprobado) {
             this.store.update('campers', camperId, { riesgo: 'Alto' });
         } else {
-            // If camper was high risk and now passed, update to low
+            // Si estaba en alto riesgo y ahora aprueba, revisar si todas las notas aprueban
             if (camper.riesgo === 'Alto') {
-                // Check if all grades are now passing
+                // Verificar si todas las notas están aprobadas
                 const camperGrades = this.getByCamper(camperId);
                 const allPassing = camperGrades.every(g => g.aprobado);
                 if (allPassing) {
@@ -98,19 +84,14 @@ class GradeService {
         };
     }
 
-    /**
-     * Update an existing grade
-     * @param {string} id - Grade ID
-     * @param {Object} updates - Fields to update
-     * @returns {Object} Result with success status
-     */
+    // Actualizar una nota
     update(id, updates) {
         const grade = this.getById(id);
         if (!grade) {
             return { success: false, errors: ['Nota no encontrada'] };
         }
 
-        // Recalculate if grades are updated
+        // Recalcular si se actualizan notas
         let notaFinal = grade.notaFinal;
         let aprobado = grade.aprobado;
 
@@ -137,11 +118,7 @@ class GradeService {
         };
     }
 
-    /**
-     * Delete a grade
-     * @param {string} id - Grade ID
-     * @returns {Object} Result with success status
-     */
+    // Eliminar una nota
     delete(id) {
         const grade = this.getById(id);
         if (!grade) {
@@ -156,61 +133,40 @@ class GradeService {
         };
     }
 
-    /**
-     * Get grades by camper ID
-     * @param {string} camperId - Camper ID
-     * @returns {Array} Grades for the camper
-     */
+    // Obtener notas por camper
     getByCamper(camperId) {
         return this.store.find(this.collection, g => g.camperId === camperId);
     }
 
-    /**
-     * Get grades by enrollment ID
-     * @param {string} enrollmentId - Enrollment ID
-     * @returns {Array} Grades for the enrollment
-     */
+    // Obtener notas por matrícula
     getByEnrollment(enrollmentId) {
         return this.store.find(this.collection, g => g.enrollmentId === enrollmentId);
     }
 
-    /**
-     * Get grades by module name
-     * @param {string} moduloNombre - Module name
-     * @returns {Array} Grades for the module
-     */
+    // Obtener notas por módulo
     getByModule(moduloNombre) {
         return this.store.find(this.collection, g => 
             g.moduloNombre.toLowerCase() === moduloNombre.toLowerCase()
         );
     }
 
-    /**
-     * Get failed grades (below passing grade)
-     * @returns {Array} Failed grades
-     */
+    // Obtener notas reprobadas
     getFailed() {
         return this.store.find(this.collection, g => !g.aprobado);
     }
 
-    /**
-     * Get passed grades
-     * @returns {Array} Passed grades
-     */
+    // Obtener notas aprobadas
     getPassed() {
         return this.store.find(this.collection, g => g.aprobado);
     }
 
-    /**
-     * Get high risk campers (campers with failed grades)
-     * @returns {Array} High risk campers with their failed grades
-     */
+    // Obtener campers en alto riesgo por notas perdidas
     getHighRiskCampers() {
         const failedGrades = this.getFailed();
         const campers = this.store.getAll('campers');
         const result = [];
 
-        // Group by camper
+        // Agrupar por camper
         const byCamper = {};
         failedGrades.forEach(grade => {
             if (!byCamper[grade.camperId]) {
@@ -231,10 +187,7 @@ class GradeService {
         return Object.values(byCamper);
     }
 
-    /**
-     * Get low performance campers (grade average below passing)
-     * @returns {Array} Low performance campers
-     */
+    // Obtener campers con bajo desempeño
     getLowPerformanceCampers() {
         const campers = this.store.getAll('campers');
         const result = [];
@@ -257,10 +210,7 @@ class GradeService {
         return result;
     }
 
-    /**
-     * Get module statistics
-     * @returns {Object} Statistics by module
-     */
+    // Obtener estadísticas por módulo
     getModuleStatistics() {
         const grades = this.getAll();
         const enrollments = this.store.getAll('enrollments');
@@ -291,7 +241,7 @@ class GradeService {
             modules[key].notas.push(grade.notaFinal);
         });
 
-        // Calculate averages
+        // Calcular promedios
         return Object.values(modules).map(m => ({
             ...m,
             total: m.aprobados + m.reprobados,
@@ -300,11 +250,7 @@ class GradeService {
         }));
     }
 
-    /**
-     * Get grade with full details
-     * @param {string} id - Grade ID
-     * @returns {Object|null} Grade with details
-     */
+    // Obtener nota con detalles
     getWithDetails(id) {
         const grade = this.getById(id);
         if (!grade) return null;
@@ -319,11 +265,7 @@ class GradeService {
         };
     }
 
-    /**
-     * Search grades
-     * @param {string} query - Search query
-     * @returns {Array} Matching grades
-     */
+    // Buscar notas
     search(query) {
         const q = query.toLowerCase().trim();
         const campers = this.store.getAll('campers');
@@ -336,11 +278,7 @@ class GradeService {
         });
     }
 
-    /**
-     * Validate grade data
-     * @param {Object} data - Data to validate
-     * @returns {Object} Validation result
-     */
+    // Validar datos de nota
     validate(data) {
         const errors = [];
 
@@ -376,10 +314,7 @@ class GradeService {
         };
     }
 
-    /**
-     * Get statistics about grades
-     * @returns {Object} Statistics object
-     */
+    // Obtener estadísticas de notas
     getStatistics() {
         const grades = this.getAll();
         

@@ -1,6 +1,4 @@
-/**
- * CoordinatorComponents - Components for the Coordinator section
- */
+// CoordinatorComponents - Componentes para la sección de coordinación
 import { UI, showModal, closeModal, showToast, getStatusBadgeClass } from './UIComponents.js';
 
 // ==================== CAMPERS TAB ====================
@@ -245,11 +243,21 @@ export function showRouteForm(routeService, app) {
                 <label for="route-nombre">Nombre de la Ruta *</label>
                 <input type="text" id="route-nombre" name="nombre" placeholder="Ej: NodeJS, Java, NetCore" required>
             </div>
-            <div class="form-group">
-                <label for="route-capacidad">Capacidad Máxima</label>
-                <input type="number" id="route-capacidad" name="capacidadMaxima" value="33" min="1" max="100">
-            </div>
-            <p class="text-secondary mt-2">Se crearán los módulos por defecto: Fundamentos, Web, Programación, BD, Backend</p>
+                <div class="form-group">
+                    <label for="route-capacidad">Capacidad Máxima</label>
+                    <input type="number" id="route-capacidad" name="capacidadMaxima" value="33" min="1" max="100">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="route-sgdb-principal">SGDB Principal</label>
+                        <input type="text" id="route-sgdb-principal" name="sgdbPrincipal" value="PostgreSQL" placeholder="PostgreSQL">
+                    </div>
+                    <div class="form-group">
+                        <label for="route-sgdb-alternativo">SGDB Alternativo</label>
+                        <input type="text" id="route-sgdb-alternativo" name="sgdbAlternativo" value="MySQL" placeholder="MySQL">
+                    </div>
+                </div>
+                <p class="text-secondary mt-2">Se crearán los módulos por defecto con estos SGDB: Fundamentos, Web, Programación, BD, Backend</p>
         </form>
     `, [
         { text: 'Cancelar', class: 'btn-outline', action: () => closeModal() },
@@ -261,7 +269,9 @@ function saveRoute(routeService, app) {
     const form = document.getElementById('route-form');
     const result = routeService.create({
         nombre: form.nombre.value,
-        capacidadMaxima: parseInt(form.capacidadMaxima.value)
+        capacidadMaxima: parseInt(form.capacidadMaxima.value),
+        sgdbPrincipal: form.sgdbPrincipal.value || 'PostgreSQL',
+        sgdbAlternativo: form.sgdbAlternativo.value || 'MySQL'
     });
 
     if (result.success) {

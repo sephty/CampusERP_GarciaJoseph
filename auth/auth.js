@@ -1,7 +1,4 @@
-/**
- * AuthService - Authentication management class
- * Handles login, logout, and session management
- */
+// AuthService - Manejo de autenticación y sesión
 class AuthService {
     constructor(store) {
         this.store = store;
@@ -19,14 +16,9 @@ class AuthService {
         };
     }
 
-    /**
-     * Authenticate user with role and password
-     * @param {string} role - User role
-     * @param {string} password - User password
-     * @returns {Object} Result with success status and message
-     */
+    // Autenticar usuario por rol y contraseña
     login(role, password) {
-        // Validate inputs
+        // Validar entradas
         if (!role || !password) {
             return {
                 success: false,
@@ -34,11 +26,11 @@ class AuthService {
             };
         }
 
-        // Get stored passwords or use defaults
+        // Obtener contraseñas guardadas o usar las predeterminadas
         const storedAuth = this.store.getAll('auth');
         const passwords = { ...this.defaultPasswords, ...storedAuth };
         
-        // Check password
+        // Verificar contraseña
         const expectedPassword = passwords[role];
         
         if (password === expectedPassword) {
@@ -64,17 +56,12 @@ class AuthService {
         };
     }
 
-    /**
-     * Logout current user
-     */
+    // Cerrar sesión
     logout() {
         localStorage.removeItem(this.sessionKey);
     }
 
-    /**
-     * Get current session
-     * @returns {Object|null} Current session or null
-     */
+    // Obtener la sesión actual
     getSession() {
         try {
             const session = localStorage.getItem(this.sessionKey);
@@ -84,46 +71,29 @@ class AuthService {
         }
     }
 
-    /**
-     * Set session in localStorage
-     * @param {Object} session - Session object
-     */
+    // Guardar sesión en localStorage
     setSession(session) {
         localStorage.setItem(this.sessionKey, JSON.stringify(session));
     }
 
-    /**
-     * Check if user is authenticated
-     * @returns {boolean} True if authenticated
-     */
+    // Verificar si hay sesión activa
     isAuthenticated() {
         return this.getSession() !== null;
     }
 
-    /**
-     * Get current user role
-     * @returns {string|null} Current role or null
-     */
+    // Obtener el rol actual
     getCurrentRole() {
         const session = this.getSession();
         return session ? session.role : null;
     }
 
-    /**
-     * Check if current user has a specific role
-     * @param {string} role - Role to check
-     * @returns {boolean} True if user has the role
-     */
+    // Verificar si el usuario tiene un rol específico
     hasRole(role) {
         const currentRole = this.getCurrentRole();
         return currentRole === role;
     }
 
-    /**
-     * Check if current user has any of the specified roles
-     * @param {Array} roles - Array of roles to check
-     * @returns {boolean} True if user has any of the roles
-     */
+    // Verificar si el usuario tiene alguno de los roles indicados
     hasAnyRole(roles) {
         const currentRole = this.getCurrentRole();
         return roles.includes(currentRole);
@@ -148,7 +118,7 @@ class AuthService {
             };
         }
 
-        // Validate new password
+        // Validar nueva contraseña
         if (!newPassword || newPassword.length < 4) {
             return {
                 success: false,
@@ -166,10 +136,7 @@ class AuthService {
         };
     }
 
-    /**
-     * Get all available roles
-     * @returns {Array} Array of role objects
-     */
+    // Obtener roles disponibles
     getRoles() {
         return [
             { value: 'coordinador', label: 'Coordinador Académico' },
@@ -178,30 +145,19 @@ class AuthService {
         ];
     }
 
-    /**
-     * Get role display name
-     * @param {string} role - Role key
-     * @returns {string} Role display name
-     */
+    // Obtener nombre mostrado para un rol
     getRoleName(role) {
         return this.roleNames[role] || role;
     }
 
-    /**
-     * Require authentication - throws if not authenticated
-     * @throws {Error} If not authenticated
-     */
+    // Exigir autenticación
     requireAuth() {
         if (!this.isAuthenticated()) {
             throw new Error('Authentication required');
         }
     }
 
-    /**
-     * Require specific role - throws if not authorized
-     * @param {string} role - Required role
-     * @throws {Error} If not authorized
-     */
+    // Exigir un rol específico
     requireRole(role) {
         this.requireAuth();
         if (!this.hasRole(role)) {

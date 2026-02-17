@@ -1,6 +1,4 @@
-/**
- * TrainerComponents - Components for the Trainer section
- */
+// TrainerComponents - Componentes para la sección de trainers
 import { showModal, closeModal, showToast, getStatusBadgeClass } from './UIComponents.js';
 
 // ==================== TRAINERS TAB ====================
@@ -141,7 +139,7 @@ export function renderMyRoutesTab(container, routeService, enrollmentService) {
 
 // ==================== MODULE GRADES TAB ====================
 
-export function renderModuleGradesTab(container, enrollmentService, gradeService, camperService, app) {
+export function renderModuleGradesTab(container, enrollmentService, gradeService, routeService, camperService, app) {
     const enrollments = enrollmentService.getAll();
 
     container.innerHTML = `
@@ -268,7 +266,14 @@ function saveGrade(gradeService, app) {
     if (result.success) {
         showToast(result.message, result.data.aprobado ? 'success' : 'warning');
         closeModal();
-        renderModuleGradesTab(document.getElementById('trainer-content'), app.enrollmentService, gradeService, app.camperService, app);
+        renderModuleGradesTab(
+            document.getElementById('trainer-content'),
+            app.enrollmentService,
+            gradeService,
+            app.routeService,
+            app.camperService,
+            app
+        );
     } else {
         showToast(result.errors.join(', '), 'error');
     }

@@ -1,6 +1,4 @@
-/**
- * CampusLands ERP - Main Application Controller
- */
+// CampusLands ERP - Controlador principal de la aplicación
 
 import store from './data/store.js';
 import { AuthService } from './auth/auth.js';
@@ -60,7 +58,10 @@ class App {
 
     handleLogin(e) {
         e.preventDefault();
-        const result = this.authService.login(document.getElementById('role').value, document.getElementById('password').value);
+        const result = this.authService.login(
+            document.getElementById('role').value,
+            document.getElementById('password').value
+        );
         const errorDiv = document.getElementById('login-error');
         if (result.success) {
             errorDiv.classList.add('hidden');
@@ -118,7 +119,11 @@ class App {
 
     renderTrainerContent(tab) {
         const container = document.getElementById('trainer-content');
-        const actions = { trainers: () => TrainerComponents.renderTrainersTab(container, this.trainerService, this), 'my-routes': () => TrainerComponents.renderMyRoutesTab(container, this.routeService, this.enrollmentService), 'module-grades': () => TrainerComponents.renderModuleGradesTab(container, this.enrollmentService, this.gradeService, this.camperService, this) };
+        const actions = {
+            trainers: () => TrainerComponents.renderTrainersTab(container, this.trainerService, this),
+            'my-routes': () => TrainerComponents.renderMyRoutesTab(container, this.routeService, this.enrollmentService),
+            'module-grades': () => TrainerComponents.renderModuleGradesTab(container, this.enrollmentService, this.gradeService, this.routeService, this.camperService, this)
+        };
         actions[tab]?.();
     }
 

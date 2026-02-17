@@ -1,43 +1,29 @@
-/**
- * TrainerService - Service class for Trainer CRUD operations
- * Handles all data operations for trainers (instructors)
- */
+// TrainerService - Servicio para CRUD y lógica de trainers
 class TrainerService {
     constructor(store) {
         this.store = store;
         this.collection = 'trainers';
     }
 
-    /**
-     * Get all trainers
-     * @returns {Array} Array of trainers
-     */
+    // Obtener todos los trainers
     getAll() {
         return this.store.getAll(this.collection);
     }
 
-    /**
-     * Get trainer by ID
-     * @param {string} id - Trainer ID
-     * @returns {Object|null} Trainer or null
-     */
+    // Obtener trainer por ID
     getById(id) {
         return this.store.getById(this.collection, id);
     }
 
-    /**
-     * Create a new trainer
-     * @param {Object} data - Trainer data
-     * @returns {Object} Result with success status
-     */
+    // Crear un nuevo trainer
     create(data) {
-        // Validate required fields
+        // Validar campos requeridos
         const validation = this.validate(data);
         if (!validation.valid) {
             return { success: false, errors: validation.errors };
         }
 
-        // Check if ID already exists
+        // Verificar si el ID ya existe
         if (this.store.exists(this.collection, data.id)) {
             return { 
                 success: false, 
@@ -65,25 +51,20 @@ class TrainerService {
         };
     }
 
-    /**
-     * Update an existing trainer
-     * @param {string} id - Trainer ID
-     * @param {Object} updates - Fields to update
-     * @returns {Object} Result with success status
-     */
+    // Actualizar un trainer
     update(id, updates) {
         const trainer = this.getById(id);
         if (!trainer) {
             return { success: false, errors: ['Trainer no encontrado'] };
         }
 
-        // Validate updates
+        // Validar datos para actualización
         const validation = this.validate(updates, true);
         if (!validation.valid) {
             return { success: false, errors: validation.errors };
         }
 
-        // Apply updates
+        // Aplicar actualización
         const updatedTrainer = this.store.update(this.collection, id, {
             ...updates,
             updatedAt: new Date().toISOString()
@@ -96,18 +77,14 @@ class TrainerService {
         };
     }
 
-    /**
-     * Delete a trainer
-     * @param {string} id - Trainer ID
-     * @returns {Object} Result with success status
-     */
+    // Eliminar un trainer
     delete(id) {
         const trainer = this.getById(id);
         if (!trainer) {
             return { success: false, errors: ['Trainer no encontrado'] };
         }
 
-        // Check if trainer has assigned routes
+        // Verificar si el trainer tiene rutas asignadas
         if (trainer.rutasAsignadas && trainer.rutasAsignadas.length > 0) {
             return { 
                 success: false, 
@@ -115,7 +92,7 @@ class TrainerService {
             };
         }
 
-        // Check if trainer has active enrollments
+        // Verificar si el trainer tiene matrículas activas
         const enrollments = this.store.find('enrollments', e => e.trainerId === id);
         if (enrollments.length > 0) {
             return { 
@@ -132,12 +109,7 @@ class TrainerService {
         };
     }
 
-    /**
-     * Assign a route to a trainer
-     * @param {string} trainerId - Trainer ID
-     * @param {string} routeId - Route ID
-     * @returns {Object} Result with success status
-     */
+    // Asignar una ruta a un trainer
     assignRoute(trainerId, routeId) {
         const trainer = this.getById(trainerId);
         if (!trainer) {
@@ -167,12 +139,7 @@ class TrainerService {
         };
     }
 
-    /**
-     * Remove a route from a trainer
-     * @param {string} trainerId - Trainer ID
-     * @param {string} routeId - Route ID
-     * @returns {Object} Result with success status
-     */
+    // Remover una ruta de un trainer
     removeRoute(trainerId, routeId) {
         const trainer = this.getById(trainerId);
         if (!trainer) {
@@ -190,40 +157,26 @@ class TrainerService {
         };
     }
 
-    /**
-     * Get trainers by specialty
-     * @param {string} especialidad - Specialty to filter by
-     * @returns {Array} Filtered trainers
-     */
+    // Obtener trainers por especialidad
     getByEspecialidad(especialidad) {
         return this.store.find(this.collection, t => 
             t.especialidad.toLowerCase() === especialidad.toLowerCase()
         );
     }
 
-    /**
-     * Get trainers with assigned routes
-     * @returns {Array} Trainers with routes
-     */
+    // Obtener trainers con rutas asignadas
     getWithRoutes() {
         return this.store.find(this.collection, t => 
             t.rutasAsignadas && t.rutasAsignadas.length > 0
         );
     }
 
-    /**
-     * Get trainers available for assignment
-     * @returns {Array} Available trainers
-     */
+    // Obtener trainers disponibles
     getAvailable() {
         return this.getAll();
     }
 
-    /**
-     * Search trainers by name or ID
-     * @param {string} query - Search query
-     * @returns {Array} Matching trainers
-     */
+    // Buscar trainers por nombre o ID
     search(query) {
         const q = query.toLowerCase().trim();
         return this.store.find(this.collection, t => 
@@ -234,11 +187,7 @@ class TrainerService {
         );
     }
 
-    /**
-     * Get trainer with full route details
-     * @param {string} id - Trainer ID
-     * @returns {Object|null} Trainer with populated routes
-     */
+    // Obtener trainer con detalles de rutas
     getWithRouteDetails(id) {
         const trainer = this.getById(id);
         if (!trainer) return null;
@@ -255,12 +204,7 @@ class TrainerService {
         };
     }
 
-    /**
-     * Validate trainer data
-     * @param {Object} data - Data to validate
-     * @param {boolean} isUpdate - Is this an update operation
-     * @returns {Object} Validation result
-     */
+    // Validar datos de trainer
     validate(data, isUpdate = false) {
         const errors = [];
 
@@ -288,10 +232,7 @@ class TrainerService {
         };
     }
 
-    /**
-     * Get statistics about trainers
-     * @returns {Object} Statistics object
-     */
+    // Obtener estadísticas de trainers
     getStatistics() {
         const trainers = this.getAll();
         const routes = this.store.getAll('routes');

@@ -1,6 +1,4 @@
-/**
- * UIComponents - Reusable UI components and utilities
- */
+// UIComponents - Componentes y utilidades reutilizables de UI
 
 // ==================== MODAL ====================
 

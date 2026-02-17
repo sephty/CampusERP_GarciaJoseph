@@ -1,14 +1,15 @@
-/**
- * RouteService - Service class for Training Route CRUD operations
- * Handles all data operations for training routes/paths
- */
+// RouteService - Servicio para CRUD y lógica de rutas de formación
 class RouteService {
     constructor(store) {
         this.store = store;
         this.collection = 'routes';
         this.maxCapacity = 33;
         
-        this.defaultModules = [
+        this.defaultModules = this.buildModules();
+    }
+
+    buildModules(sgdbPrincipal = 'PostgreSQL', sgdbAlternativo = 'MySQL') {
+        return [
             {
                 nombre: 'Fundamentos de programación',
                 temas: ['Introducción a la algoritmia', 'PSeInt', 'Python']
@@ -23,7 +24,9 @@ class RouteService {
             },
             {
                 nombre: 'Bases de datos',
-                temas: ['MySQL', 'MongoDB', 'PostgreSQL']
+                temas: ['MySQL', 'MongoDB', 'PostgreSQL'],
+                sgdbPrincipal,
+                sgdbAlternativo
             },
             {
                 nombre: 'Backend',
@@ -32,36 +35,25 @@ class RouteService {
         ];
     }
 
-    /**
-     * Get all routes
-     * @returns {Array} Array of routes
-     */
+    // Obtener todas las rutas
     getAll() {
         return this.store.getAll(this.collection);
     }
 
-    /**
-     * Get route by ID
-     * @param {string} id - Route ID
-     * @returns {Object|null} Route or null
-     */
+    // Obtener ruta por ID
     getById(id) {
         return this.store.getById(this.collection, id);
     }
 
-    /**
-     * Create a new route
-     * @param {Object} data - Route data
-     * @returns {Object} Result with success status
-     */
+    // Crear una nueva ruta
     create(data) {
-        // Validate required fields
+        // Validar campos requeridos
         const validation = this.validate(data);
         if (!validation.valid) {
             return { success: false, errors: validation.errors };
         }
 
-        // Check if route name already exists
+        // Verificar si el nombre de la ruta ya existe
         const existingRoute = this.store.findOne(this.collection, r => 
             r.nombre.toLowerCase() === data.nombre.toLowerCase().trim()
         );
@@ -73,11 +65,11 @@ class RouteService {
             };
         }
 
-        // Create route
+        // Crear ruta
         const route = {
             id: Date.now().toString(),
             nombre: data.nombre.trim(),
-            modulos: data.modulos || this.defaultModules,
+            modulos: data.modulos || this.buildModules(data.sgdbPrincipal, data.sgdbAlternativo),
             capacidadMaxima: data.capacidadMaxima || this.maxCapacity,
             createdAt: new Date().toISOString()
         };
@@ -91,25 +83,20 @@ class RouteService {
         };
     }
 
-    /**
-     * Update an existing route
-     * @param {string} id - Route ID
-     * @param {Object} updates - Fields to update
-     * @returns {Object} Result with success status
-     */
+    // Actualizar una ruta
     update(id, updates) {
         const route = this.getById(id);
         if (!route) {
             return { success: false, errors: ['Ruta no encontrada'] };
         }
 
-        // Validate updates
+        // Validar datos para actualización
         const validation = this.validate(updates, true);
         if (!validation.valid) {
             return { success: false, errors: validation.errors };
         }
 
-        // Check for duplicate name if name is being updated
+        // Verificar nombre duplicado si se actualiza
         if (updates.nombre) {
             const existingRoute = this.store.findOne(this.collection, r => 
                 r.id !== id && r.nombre.toLowerCase() === updates.nombre.toLowerCase().trim()
@@ -123,7 +110,7 @@ class RouteService {
             }
         }
 
-        // Apply updates
+        // Aplicar actualización
         const updatedRoute = this.store.update(this.collection, id, {
             ...updates,
             updatedAt: new Date().toISOString()
@@ -136,18 +123,14 @@ class RouteService {
         };
     }
 
-    /**
-     * Delete a route
-     * @param {string} id - Route ID
-     * @returns {Object} Result with success status
-     */
+    // Eliminar una ruta
     delete(id) {
         const route = this.getById(id);
         if (!route) {
             return { success: false, errors: ['Ruta no encontrada'] };
         }
 
-        // Check if route has active enrollments
+        // Verificar si la ruta tiene matrículas activas
         const enrollments = this.store.find('enrollments', e => e.routeId === id);
         if (enrollments.length > 0) {
             return { 
@@ -164,12 +147,7 @@ class RouteService {
         };
     }
 
-    /**
-     * Add a module to a route
-     * @param {string} routeId - Route ID
-     * @param {Object} modulo - Module to add
-     * @returns {Object} Result with success status
-     */
+    // Agregar un módulo a una ruta
     addModule(routeId, modulo) {
         const route = this.getById(routeId);
         if (!route) {
@@ -193,12 +171,7 @@ class RouteService {
         };
     }
 
-    /**
-     * Remove a module from a route
-     * @param {string} routeId - Route ID
-     * @param {number} moduleIndex - Module index
-     * @returns {Object} Result with success status
-     */
+    // Eliminar un módulo de una ruta
     removeModule(routeId, moduleIndex) {
         const route = this.getById(routeId);
         if (!route) {
@@ -218,21 +191,13 @@ class RouteService {
         };
     }
 
-    /**
-     * Get current enrollment count for a route
-     * @param {string} routeId - Route ID
-     * @returns {number} Number of enrollments
-     */
+    // Contar matrículas de una ruta
     getEnrollmentCount(routeId) {
         const enrollments = this.store.find('enrollments', e => e.routeId === routeId);
         return enrollments.length;
     }
 
-    /**
-     * Check if route has available capacity
-     * @param {string} routeId - Route ID
-     * @returns {boolean} True if has capacity
-     */
+    // Validar si la ruta tiene cupos
     hasCapacity(routeId) {
         const route = this.getById(routeId);
         if (!route) return false;
@@ -241,19 +206,12 @@ class RouteService {
         return enrollmentCount < route.capacidadMaxima;
     }
 
-    /**
-     * Get available routes (with capacity)
-     * @returns {Array} Routes with available capacity
-     */
+    // Obtener rutas con cupos disponibles
     getAvailable() {
         return this.getAll().filter(route => this.hasCapacity(route.id));
     }
 
-    /**
-     * Search routes by name
-     * @param {string} query - Search query
-     * @returns {Array} Matching routes
-     */
+    // Buscar rutas por nombre
     search(query) {
         const q = query.toLowerCase().trim();
         return this.store.find(this.collection, r => 
@@ -261,11 +219,7 @@ class RouteService {
         );
     }
 
-    /**
-     * Get route with enrollment details
-     * @param {string} id - Route ID
-     * @returns {Object|null} Route with enrollment info
-     */
+    // Obtener ruta con detalle de inscripciones
     getWithDetails(id) {
         const route = this.getById(id);
         if (!route) return null;
@@ -288,12 +242,7 @@ class RouteService {
         };
     }
 
-    /**
-     * Validate route data
-     * @param {Object} data - Data to validate
-     * @param {boolean} isUpdate - Is this an update operation
-     * @returns {Object} Validation result
-     */
+    // Validar datos de ruta
     validate(data, isUpdate = false) {
         const errors = [];
 
@@ -313,10 +262,7 @@ class RouteService {
         };
     }
 
-    /**
-     * Get statistics about routes
-     * @returns {Object} Statistics object
-     */
+    // Obtener estadísticas de rutas
     getStatistics() {
         const routes = this.getAll();
         const enrollments = this.store.getAll('enrollments');

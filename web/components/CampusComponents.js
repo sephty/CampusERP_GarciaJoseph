@@ -1,6 +1,4 @@
-/**
- * CampusComponents - Components for the Campus section
- */
+// CampusComponents - Componentes para la sección de campus
 import { UI, getStatusBadgeClass } from './UIComponents.js';
 
 // ==================== DASHBOARD TAB ====================

@@ -1,7 +1,4 @@
-/**
- * EnrollmentService - Service class for Enrollment CRUD operations
- * Handles all data operations for student enrollments
- */
+// EnrollmentService - Servicio para CRUD y lógica de matrículas
 class EnrollmentService {
     constructor(store) {
         this.store = store;
@@ -9,30 +6,19 @@ class EnrollmentService {
         this.maxCapacity = 33;
     }
 
-    /**
-     * Get all enrollments
-     * @returns {Array} Array of enrollments
-     */
+    // Obtener todas las matrículas
     getAll() {
         return this.store.getAll(this.collection);
     }
 
-    /**
-     * Get enrollment by ID
-     * @param {string} id - Enrollment ID
-     * @returns {Object|null} Enrollment or null
-     */
+    // Obtener matrícula por ID
     getById(id) {
         return this.store.getById(this.collection, id);
     }
 
-    /**
-     * Create a new enrollment
-     * @param {Object} data - Enrollment data
-     * @returns {Object} Result with success status
-     */
+    // Crear una nueva matrícula
     create(data) {
-        // Validate required fields
+        // Validar campos requeridos
         const validation = this.validate(data);
         if (!validation.valid) {
             return { success: false, errors: validation.errors };
@@ -40,13 +26,13 @@ class EnrollmentService {
 
         const { camperId, routeId, trainerId, fechaInicio, fechaFin, salon } = data;
 
-        // Get camper
+        // Obtener camper
         const camper = this.store.getById('campers', camperId);
         if (!camper) {
             return { success: false, errors: ['Camper no encontrado'] };
         }
 
-        // Check camper state
+        // Verificar estado del camper
         if (camper.estado !== 'Aprobado') {
             return { 
                 success: false, 
@@ -54,7 +40,7 @@ class EnrollmentService {
             };
         }
 
-        // Check if camper already enrolled
+        // Verificar si ya está matriculado
         const existingEnrollment = this.store.findOne(this.collection, e => e.camperId === camperId);
         if (existingEnrollment) {
             return { 
@@ -63,13 +49,13 @@ class EnrollmentService {
             };
         }
 
-        // Get route
+        // Obtener ruta
         const route = this.store.getById('routes', routeId);
         if (!route) {
             return { success: false, errors: ['Ruta no encontrada'] };
         }
 
-        // Check route capacity
+        // Verificar capacidad de la ruta
         const routeEnrollments = this.store.find(this.collection, e => e.routeId === routeId);
         if (routeEnrollments.length >= route.capacidadMaxima) {
             return { 
@@ -78,13 +64,13 @@ class EnrollmentService {
             };
         }
 
-        // Get trainer
+        // Obtener trainer
         const trainer = this.store.getById('trainers', trainerId);
         if (!trainer) {
             return { success: false, errors: ['Trainer no encontrado'] };
         }
 
-        // Check salon capacity
+        // Verificar capacidad del salón
         const salonEnrollments = this.store.find(this.collection, e => 
             e.salon.toLowerCase() === salon.toLowerCase().trim()
         );
@@ -95,7 +81,7 @@ class EnrollmentService {
             };
         }
 
-        // Create enrollment
+        // Crear matrícula
         const enrollment = {
             id: Date.now().toString(),
             camperId: camper.id,
@@ -113,10 +99,10 @@ class EnrollmentService {
 
         this.store.create(this.collection, enrollment);
 
-        // Update camper state
+        // Actualizar estado del camper
         this.store.update('campers', camperId, { estado: 'Cursando' });
 
-        // Assign route to trainer if not already assigned
+        // Asignar ruta al trainer si no la tiene
         if (!trainer.rutasAsignadas.includes(routeId)) {
             const updatedRoutes = [...trainer.rutasAsignadas, routeId];
             this.store.update('trainers', trainerId, { rutasAsignadas: updatedRoutes });
@@ -129,19 +115,14 @@ class EnrollmentService {
         };
     }
 
-    /**
-     * Update an existing enrollment
-     * @param {string} id - Enrollment ID
-     * @param {Object} updates - Fields to update
-     * @returns {Object} Result with success status
-     */
+    // Actualizar una matrícula
     update(id, updates) {
         const enrollment = this.getById(id);
         if (!enrollment) {
             return { success: false, errors: ['Matrícula no encontrada'] };
         }
 
-        // Apply updates
+        // Aplicar actualización
         const updatedEnrollment = this.store.update(this.collection, id, {
             ...updates,
             updatedAt: new Date().toISOString()
@@ -154,18 +135,14 @@ class EnrollmentService {
         };
     }
 
-    /**
-     * Delete/Cancel an enrollment
-     * @param {string} id - Enrollment ID
-     * @returns {Object} Result with success status
-     */
+    // Cancelar una matrícula
     delete(id) {
         const enrollment = this.getById(id);
         if (!enrollment) {
             return { success: false, errors: ['Matrícula no encontrada'] };
         }
 
-        // Update camper state
+        // Actualizar estado del camper al cancelar
         const camper = this.store.getById('campers', enrollment.camperId);
         if (camper) {
             this.store.update('campers', enrollment.camperId, { estado: 'Retirado' });
@@ -179,49 +156,29 @@ class EnrollmentService {
         };
     }
 
-    /**
-     * Get enrollments by camper ID
-     * @param {string} camperId - Camper ID
-     * @returns {Array} Enrollments for the camper
-     */
+    // Obtener matrículas por camper
     getByCamper(camperId) {
         return this.store.find(this.collection, e => e.camperId === camperId);
     }
 
-    /**
-     * Get enrollments by route ID
-     * @param {string} routeId - Route ID
-     * @returns {Array} Enrollments for the route
-     */
+    // Obtener matrículas por ruta
     getByRoute(routeId) {
         return this.store.find(this.collection, e => e.routeId === routeId);
     }
 
-    /**
-     * Get enrollments by trainer ID
-     * @param {string} trainerId - Trainer ID
-     * @returns {Array} Enrollments for the trainer
-     */
+    // Obtener matrículas por trainer
     getByTrainer(trainerId) {
         return this.store.find(this.collection, e => e.trainerId === trainerId);
     }
 
-    /**
-     * Get enrollments by salon
-     * @param {string} salon - Salon name
-     * @returns {Array} Enrollments in the salon
-     */
+    // Obtener matrículas por salón
     getBySalon(salon) {
         return this.store.find(this.collection, e => 
             e.salon.toLowerCase() === salon.toLowerCase()
         );
     }
 
-    /**
-     * Get enrollment with full details
-     * @param {string} id - Enrollment ID
-     * @returns {Object|null} Enrollment with details
-     */
+    // Obtener matrícula con detalles
     getWithDetails(id) {
         const enrollment = this.getById(id);
         if (!enrollment) return null;
@@ -240,10 +197,7 @@ class EnrollmentService {
         };
     }
 
-    /**
-     * Get group enrollments by route
-     * @returns {Object} Enrollments grouped by route
-     */
+    // Agrupar matrículas por ruta
     getGroupedByRoute() {
         const routes = this.store.getAll('routes');
         const result = {};
@@ -261,10 +215,7 @@ class EnrollmentService {
         return result;
     }
 
-    /**
-     * Get group enrollments by trainer
-     * @returns {Object} Enrollments grouped by trainer
-     */
+    // Agrupar matrículas por trainer
     getGroupedByTrainer() {
         const trainers = this.store.getAll('trainers');
         const result = {};
@@ -283,11 +234,7 @@ class EnrollmentService {
         return result;
     }
 
-    /**
-     * Search enrollments
-     * @param {string} query - Search query
-     * @returns {Array} Matching enrollments
-     */
+    // Buscar matrículas
     search(query) {
         const q = query.toLowerCase().trim();
         return this.store.find(this.collection, e => 
@@ -298,11 +245,7 @@ class EnrollmentService {
         );
     }
 
-    /**
-     * Validate enrollment data
-     * @param {Object} data - Data to validate
-     * @returns {Object} Validation result
-     */
+    // Validar datos de matrícula
     validate(data) {
         const errors = [];
 
@@ -330,7 +273,7 @@ class EnrollmentService {
             errors.push('El salón es obligatorio');
         }
 
-        // Validate date order
+        // Validar orden de fechas
         if (data.fechaInicio && data.fechaFin) {
             const inicio = new Date(data.fechaInicio);
             const fin = new Date(data.fechaFin);
@@ -345,16 +288,13 @@ class EnrollmentService {
         };
     }
 
-    /**
-     * Get statistics about enrollments
-     * @returns {Object} Statistics object
-     */
+    // Obtener estadísticas de matrículas
     getStatistics() {
         const enrollments = this.getAll();
         const routes = this.store.getAll('routes');
         const trainers = this.store.getAll('trainers');
 
-        // Get salon usage
+        // Calcular uso de salones
         const salones = {};
         enrollments.forEach(e => {
             salones[e.salon] = (salones[e.salon] || 0) + 1;

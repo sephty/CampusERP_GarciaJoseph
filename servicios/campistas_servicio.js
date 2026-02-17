@@ -1,7 +1,4 @@
-/**
- * CamperService - Service class for Camper CRUD operations
- * Handles all data operations for campers (students)
- */
+// CamperService - Servicio para CRUD y reglas de negocio de campers
 class CamperService {
     constructor(store) {
         this.store = store;
@@ -20,36 +17,25 @@ class CamperService {
         this.riskLevels = ['Bajo', 'Alto'];
     }
 
-    /**
-     * Get all campers
-     * @returns {Array} Array of campers
-     */
+    // Obtener todos los campers
     getAll() {
         return this.store.getAll(this.collection);
     }
 
-    /**
-     * Get camper by ID
-     * @param {string} id - Camper ID
-     * @returns {Object|null} Camper or null
-     */
+    // Obtener un camper por ID
     getById(id) {
         return this.store.getById(this.collection, id);
     }
 
-    /**
-     * Create a new camper
-     * @param {Object} data - Camper data
-     * @returns {Object} Result with success status
-     */
+    // Crear un nuevo camper
     create(data) {
-        // Validate required fields
+        // Validar campos requeridos
         const validation = this.validate(data);
         if (!validation.valid) {
             return { success: false, errors: validation.errors };
         }
 
-        // Check if ID already exists
+        // Verificar si el ID ya existe
         if (this.store.exists(this.collection, data.id)) {
             return { 
                 success: false, 
@@ -57,7 +43,7 @@ class CamperService {
             };
         }
 
-        // Create camper with default values
+        // Crear camper con valores por defecto
         const camper = {
             id: data.id,
             nombres: data.nombres.trim(),
@@ -83,25 +69,20 @@ class CamperService {
         };
     }
 
-    /**
-     * Update an existing camper
-     * @param {string} id - Camper ID
-     * @param {Object} updates - Fields to update
-     * @returns {Object} Result with success status
-     */
+    // Actualizar un camper
     update(id, updates) {
         const camper = this.getById(id);
         if (!camper) {
             return { success: false, errors: ['Camper no encontrado'] };
         }
 
-        // Validate updates
+        // Validar datos para actualización
         const validation = this.validate(updates, true);
         if (!validation.valid) {
             return { success: false, errors: validation.errors };
         }
 
-        // Apply updates
+        // Aplicar actualización
         const updatedCamper = this.store.update(this.collection, id, {
             ...updates,
             updatedAt: new Date().toISOString()
@@ -114,18 +95,14 @@ class CamperService {
         };
     }
 
-    /**
-     * Delete a camper
-     * @param {string} id - Camper ID
-     * @returns {Object} Result with success status
-     */
+    // Eliminar un camper
     delete(id) {
         const camper = this.getById(id);
         if (!camper) {
             return { success: false, errors: ['Camper no encontrado'] };
         }
 
-        // Check if camper has enrollments
+        // Verificar si el camper tiene matrículas
         const enrollments = this.store.find('enrollments', e => e.camperId === id);
         if (enrollments.length > 0) {
             return { 
@@ -142,20 +119,14 @@ class CamperService {
         };
     }
 
-    /**
-     * Register initial grade for a camper
-     * @param {string} camperId - Camper ID
-     * @param {number} notaTeorica - Theoretical grade (0-100)
-     * @param {number} notaPractica - Practical grade (0-100)
-     * @returns {Object} Result with success status
-     */
+    // Registrar nota inicial de un camper
     registerInitialGrade(camperId, notaTeorica, notaPractica) {
         const camper = this.getById(camperId);
         if (!camper) {
             return { success: false, errors: ['Camper no encontrado'] };
         }
 
-        // Check camper state
+        // Verificar estado del camper
         if (camper.estado !== 'Inscrito' && camper.estado !== 'En proceso de ingreso') {
             return { 
                 success: false, 
@@ -163,7 +134,7 @@ class CamperService {
             };
         }
 
-        // Validate grades
+        // Validar notas
         if (notaTeorica < 0 || notaTeorica > 100 || notaPractica < 0 || notaPractica > 100) {
             return { success: false, errors: ['Las notas deben estar entre 0 y 100'] };
         }
@@ -190,45 +161,27 @@ class CamperService {
         };
     }
 
-    /**
-     * Get campers by state
-     * @param {string} estado - State to filter by
-     * @returns {Array} Filtered campers
-     */
+    // Obtener campers por estado
     getByEstado(estado) {
         return this.store.find(this.collection, c => c.estado === estado);
     }
 
-    /**
-     * Get campers by risk level
-     * @param {string} riesgo - Risk level
-     * @returns {Array} Filtered campers
-     */
+    // Obtener campers por nivel de riesgo
     getByRiesgo(riesgo) {
         return this.store.find(this.collection, c => c.riesgo === riesgo);
     }
 
-    /**
-     * Get high risk campers
-     * @returns {Array} High risk campers
-     */
+    // Obtener campers de alto riesgo
     getHighRisk() {
         return this.getByRiesgo('Alto');
     }
 
-    /**
-     * Get approved campers (ready for enrollment)
-     * @returns {Array} Approved campers
-     */
+    // Obtener campers aprobados
     getApproved() {
         return this.getByEstado('Aprobado');
     }
 
-    /**
-     * Search campers by name or ID
-     * @param {string} query - Search query
-     * @returns {Array} Matching campers
-     */
+    // Buscar campers por nombre o ID
     search(query) {
         const q = query.toLowerCase().trim();
         return this.store.find(this.collection, c => 
@@ -238,12 +191,7 @@ class CamperService {
         );
     }
 
-    /**
-     * Update camper state
-     * @param {string} id - Camper ID
-     * @param {string} nuevoEstado - New state
-     * @returns {Object} Result
-     */
+    // Actualizar estado de un camper
     updateEstado(id, nuevoEstado) {
         if (!this.validStates.includes(nuevoEstado)) {
             return { success: false, errors: ['Estado no válido'] };
@@ -262,12 +210,7 @@ class CamperService {
         };
     }
 
-    /**
-     * Update camper risk level
-     * @param {string} id - Camper ID
-     * @param {string} riesgo - Risk level
-     * @returns {Object} Result
-     */
+    // Actualizar nivel de riesgo de un camper
     updateRiesgo(id, riesgo) {
         if (!this.riskLevels.includes(riesgo)) {
             return { success: false, errors: ['Nivel de riesgo no válido'] };
@@ -283,12 +226,7 @@ class CamperService {
         return { success: true, message: `Riesgo actualizado a "${riesgo}"` };
     }
 
-    /**
-     * Validate camper data
-     * @param {Object} data - Data to validate
-     * @param {boolean} isUpdate - Is this an update operation
-     * @returns {Object} Validation result
-     */
+    // Validar datos de camper
     validate(data, isUpdate = false) {
         const errors = [];
 
@@ -332,10 +270,7 @@ class CamperService {
         };
     }
 
-    /**
-     * Get statistics about campers
-     * @returns {Object} Statistics object
-     */
+    // Obtener estadísticas de campers
     getStatistics() {
         const campers = this.getAll();
         
